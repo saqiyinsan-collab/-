@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Амортизация калькулятор</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f7;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .karta {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      color: #555;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 4px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px;
+      font-size: 16px;
+      color: white;
+      background: #e67e22;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #result {
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="karta">
+    <h1>Амортизация калькулятор</h1>
+
+    <label for="cost">Баслапқы баҳа (сум)</label>
+    <input id="cost" type="number">
+
+    <label for="salvage">Ликвидация баҳасы (сум)</label>
+    <input id="salvage" type="number" value="0">
+
+    <label for="years">Пайдалы мүддет (жыл)</label>
+    <input id="years" type="number">
+
+    <button id="go">Есаплаў</button>
+
+    <p id="result"></p>
+
+    <table id="tablica"></table>
+  </div>
+
+  <script>
+    const knopka = document.getElementById("go");
+
+    knopka.addEventListener("click", function () {
+      const cost = Number(document.getElementById("cost").value);
+      const salvage = Number(document.getElementById("salvage").value);
+      const years = Number(document.getElementById("years").value);
+
+      const result = document.getElementById("result");
+      const tablica = document.getElementById("tablica");
+
+      if (cost <= 0 || years <= 0 || salvage >= cost) {
+        result.textContent = "Мағлыўматларды дурыс киргизиң.";
+        tablica.innerHTML = "";
+        return;
+      }
+
+      const yearly = (cost - salvage) / years;
+      result.textContent = "Жыллық амортизация: " + yearly + " сум";
+
+      let html = "<tr><th>Жыл</th><th>Амортизация</th><th>Қалдық баҳа</th></tr>";
+      let ostatok = cost;
+
+      for (let i = 1; i <= years; i++) {
+        ostatok = ostatok - yearly;
+        html = html + "<tr><td>" + i + "</td><td>" + Math.round(yearly) +
+               "</td><td>" + Math.round(ostatok) + "</td></tr>";
+      }
+
+      tablica.innerHTML = html;
+    });
+  </script>
+</body>
+</html>
